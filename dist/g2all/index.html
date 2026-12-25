@@ -387,7 +387,7 @@ function updateMetaBox() {
   var box = document.getElementById("metaBox");
   var fwEl = document.getElementById("metaFw");
   var expEl = document.getElementById("metaExploit");
-  var btn = document.getElementById("jbBtn");
+var jbEl=document.getElementById("jbBtn");if(jbEl&&typeof onJailbreakClick==="function"){jbEl.addEventListener("click",onJailbreakClick);}
   fwEl.textContent = fwVersion;
   expEl.textContent = exploitNameForFw(fwNum);
 
@@ -420,10 +420,10 @@ function initModelPicker() {
   applyModel(saved);
 
   var modal = document.getElementById("modelModal");
-  (document.getElementById("gearBtn")||{}).addEventListener&&(document.getElementById("gearBtn")||{}).addEventListener("click", function () {
+var gearEl=document.getElementById("gearBtn");if(gearEl&&modal){gearEl.addEventListener("click",function(e){e.preventDefault();modal.classList.add("open");});}
     modal.classList.add("open");
   });
-  (document.getElementById("closeModalBtn")||{}).addEventListener&&(document.getElementById("closeModalBtn")||{}).addEventListener("click", function () {
+var closeEl=document.getElementById("closeModalBtn");if(closeEl&&modal){closeEl.addEventListener("click",function(e){e.preventDefault();modal.classList.remove("open");});}
     modal.classList.remove("open");
   });
   modal.addEventListener("click", function (e) {
@@ -635,7 +635,7 @@ function onJailbreakClick() {
 document.addEventListener("DOMContentLoaded", function () {
   initModelPicker();
   updateMetaBox();
-  (document.getElementById("jbBtn")||{}).addEventListener&&(document.getElementById("jbBtn")||{}).addEventListener("click", onJailbreakClick);
+var jbEl=document.getElementById("jbBtn");if(jbEl&&typeof onJailbreakClick==="function"){jbEl.addEventListener("click",onJailbreakClick);}
 
   var manifestName = (isPS4 && !isNaN(fwNum) && manifestInfo(fwNum)) ? manifestInfo(fwNum).name : null;
   if (manifestName && typeof fetch === "function") {
@@ -675,6 +675,28 @@ document.addEventListener("DOMContentLoaded", function () {
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bindFallback);
   else bindFallback();
 })();
+</script>
+<script>
+document.addEventListener("click", function(e){
+  var t = e.target;
+  while (t && t !== document){
+    if (t.id === "gearBtn"){
+      var m = document.getElementById("modelModal");
+      if (m) m.classList.add("open");
+      return;
+    }
+    if (t.id === "closeModalBtn" || (t.closest && t.closest("#modelModal") && (t.matches("[data-close],.close,.modal-close") || t.textContent.trim() === "×"))){
+      var m2 = document.getElementById("modelModal");
+      if (m2) m2.classList.remove("open");
+      return;
+    }
+    if (t.id === "jbBtn" && typeof onJailbreakClick === "function"){
+      onJailbreakClick(e);
+      return;
+    }
+    t = t.parentNode;
+  }
+}, true);
 </script>
 </body>
 </html>
