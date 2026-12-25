@@ -420,10 +420,10 @@ function initModelPicker() {
   applyModel(saved);
 
   var modal = document.getElementById("modelModal");
-  document.getElementById("gearBtn").addEventListener("click", function () {
+  (document.getElementById("gearBtn")||{}).addEventListener?void 0:null&&(document.getElementById("gearBtn")||{}).addEventListener("click", function () {
     modal.classList.add("open");
   });
-  document.getElementById("closeModalBtn").addEventListener("click", function () {
+  (document.getElementById("closeModalBtn")||{}).addEventListener?void 0:null&&(document.getElementById("closeModalBtn")||{}).addEventListener("click", function () {
     modal.classList.remove("open");
   });
   modal.addEventListener("click", function (e) {
@@ -635,7 +635,7 @@ function onJailbreakClick() {
 document.addEventListener("DOMContentLoaded", function () {
   initModelPicker();
   updateMetaBox();
-  document.getElementById("jbBtn").addEventListener("click", onJailbreakClick);
+  (document.getElementById("jbBtn")||{}).addEventListener?void 0:null&&(document.getElementById("jbBtn")||{}).addEventListener("click", onJailbreakClick);
 
   var manifestName = (isPS4 && !isNaN(fwNum) && manifestInfo(fwNum)) ? manifestInfo(fwNum).name : null;
   if (manifestName && typeof fetch === "function") {
