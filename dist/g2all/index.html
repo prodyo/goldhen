@@ -652,5 +652,29 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 });
 </script>
+<script>
+(function(){
+  function showErr(msg){
+    var el = document.getElementById("msgs") || document.body;
+    if (!el) return;
+    var d = document.createElement("div");
+    d.style.cssText = "color:#ff6b6b;font-size:13px;margin-top:6px;word-break:break-word";
+    d.textContent = "JS ERR: " + msg;
+    el.appendChild(d);
+  }
+  window.addEventListener("error", function(e){ showErr(e.message || e); });
+  window.addEventListener("unhandledrejection", function(e){ showErr(e.reason || e); });
+  function bindFallback(){
+    var btns = document.querySelectorAll ? document.querySelectorAll("button,[role=button],.gear,[data-gear],[data-settings],#gear,#settingsBtn,.settings-btn") : [];
+    for (var i = 0; i < btns.length; i++){
+      var b = btns[i];
+      b.style.pointerEvents = "auto";
+      b.style.zIndex = "9999";
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bindFallback);
+  else bindFallback();
+})();
+</script>
 </body>
 </html>
