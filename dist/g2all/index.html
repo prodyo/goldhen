@@ -698,5 +698,47 @@ document.addEventListener("click", function(e){
   }
 }, true);
 </script>
+<!-- CODEX_BTN_FIX_START -->
+<script>
+(function(){
+  function setStatus(txt){
+    var el = document.getElementById("msgs") || document.getElementById("consoleLog");
+    if (el) el.textContent = txt;
+  }
+  function openModal(){
+    var m = document.getElementById("modelModal");
+    if (m){ m.classList.add("open"); m.style.display = "flex"; }
+  }
+  function closeModal(){
+    var m = document.getElementById("modelModal");
+    if (m){ m.classList.remove("open"); m.style.display = ""; }
+  }
+  function wire(){
+    var gear = document.getElementById("gearBtn");
+    var closeBtn = document.getElementById("closeModalBtn");
+    var modal = document.getElementById("modelModal");
+    var jb = document.getElementById("jbBtn");
+    if (gear){ gear.onclick = function(e){ if(e) e.preventDefault(); openModal(); setStatus("Settings open"); }; }
+    if (closeBtn){ closeBtn.onclick = function(e){ if(e) e.preventDefault(); closeModal(); setStatus("Settings closed"); }; }
+    if (modal){ modal.onclick = function(e){ if(e && e.target === modal) closeModal(); }; }
+    if (jb){
+      jb.onclick = function(e){
+        if(e) e.preventDefault();
+        setStatus("JB starting...");
+        if (typeof onJailbreakClick === "function"){
+          try { onJailbreakClick(e); }
+          catch (err) { setStatus("JB ERR: " + (err && err.message ? err.message : err)); }
+        } else {
+          setStatus("JB ERR: onJailbreakClick missing");
+        }
+      };
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wire);
+  else wire();
+  setTimeout(wire, 300);
+})();
+</script>
+<!-- CODEX_BTN_FIX_END -->
 </body>
 </html>
