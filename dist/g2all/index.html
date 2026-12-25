@@ -1,25 +1,301 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GoldHEN v2.4b19 Host by patnawa</title>
 <style>
-html{background:radial-gradient(130% 110% at 50% 0%,#1c2531 0%,#0e1319 55%,#06080c 100%);color:#e8edf4;text-align:center;overflow:hidden}
-body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:"Segoe UI",Arial,"Noto Sans",sans-serif}
-.card{width:84%;max-width:960px;background:rgba(16,22,30,.84);border:1px solid rgba(122,160,220,.22);border-radius:18px;padding:40px 34px 26px;box-shadow:0 18px 60px rgba(0,0,0,.55);position:relative}
-.card:before{content:"";position:absolute;left:24px;right:24px;top:-1px;height:3px;border-radius:3px;background:linear-gradient(90deg,rgba(110,168,255,0),rgba(110,168,255,.85),rgba(110,168,255,0))}
-.brand{letter-spacing:.35em;font-size:13px;color:#8fb3e8;text-transform:uppercase;margin-bottom:8px}
-h1.title{font-size:30px;margin:0 0 2px;color:#fff;text-shadow:none}
-.sub{font-size:15px;color:#93a4ba;margin:0 0 20px}
-.chip{display:inline-block;margin-bottom:26px;font-size:13px;color:#cfe2ff;background:rgba(56,92,160,.35);border:1px solid rgba(140,180,255,.35);border-radius:999px;padding:5px 16px}
-h1#msgs{font-size:21px;font-weight:500;line-height:1.6;min-height:96px;margin:0 0 26px;color:#eaf2ff;word-wrap:break-word}
-.rule{height:1px;border:0;margin:0 0 16px;background:linear-gradient(90deg,rgba(140,180,255,0),rgba(140,180,255,.35),rgba(140,180,255,0))}
-.fw{font-size:13px;color:#a9c3e6;line-height:1.8;margin:0 0 18px}
-.credits{font-size:13px;color:#9fb0c5;line-height:1.9;margin:0}
-.credits a{color:#6ea8ff;text-decoration:none}
+  :root {
+    --bg-grad: linear-gradient(160deg, #000000 0%, #16181c 52%, #e6e8ec 100%);
+    --panel-bg: #000000;
+    --panel-border: rgba(255, 255, 255, 0.24);
+    --text: #f3f5f8;
+    --muted: #9aa3b2;
+    --ok: #29d67a;
+    --warn: #f0b429;
+    --err: #ff4d4f;
+    --accent: #ffffff;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background: var(--bg-grad);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, "Noto Sans", sans-serif;
+  }
+
+  body.running {
+    background: #000000 !important;
+  }
+
+  .gear-btn {
+    position: fixed;
+    top: 16px;
+    left: 16px;
+    z-index: 30;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(0, 0, 0, 0.85);
+    color: #ffffff;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .gear-btn:hover {
+    border-color: #ffffff;
+  }
+
+  body.running .gear-btn,
+  body.running .modal-backdrop {
+    display: none !important;
+  }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: rgba(0, 0, 0, 0.72);
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal {
+    width: 320px;
+    background: #000000;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: left;
+  }
+
+  .modal h2 {
+    margin: 0 0 12px;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .model-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 10px;
+    margin-bottom: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+  }
+
+  .modal-actions {
+    margin-top: 14px;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .close-btn {
+    padding: 7px 16px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: #111317;
+    color: #fff;
+    cursor: pointer;
+  }
+
+  #home-view {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 64px 20px 28px;
+    text-align: center;
+  }
+
+  body.running #home-view {
+    display: none;
+  }
+
+  .jb-square {
+    width: min(320px, 82vw);
+    aspect-ratio: 1 / 1;
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-border);
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 24px;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+  }
+
+  .jb-btn {
+    width: 196px;
+    height: 62px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    background: #0d1015;
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.12s ease;
+  }
+
+  .jb-btn:hover:not(:disabled) {
+    background: #ffffff;
+    color: #000000;
+    transform: translateY(-1px);
+  }
+
+  .jb-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .model-tag {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+  }
+
+  .meta-box {
+    width: min(460px, 92vw);
+    background: rgba(0, 0, 0, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 14px;
+    line-height: 1.65;
+    text-align: left;
+  }
+
+  .meta-box.supported .meta-val {
+    color: var(--ok);
+    font-weight: 600;
+  }
+
+  .meta-box.unsupported .meta-val {
+    color: var(--err);
+  }
+
+  .meta-box.unknown .meta-val {
+    color: var(--muted);
+  }
+
+  #msgs {
+    margin: 0;
+    max-width: 720px;
+    font-size: 14px;
+    color: #ffffff;
+    background: rgba(0, 0, 0, 0.72);
+    padding: 6px 12px;
+    border-radius: 6px;
+  }
+
+  #revchip {
+    display: none;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  #run-view {
+    display: none;
+    min-height: 100vh;
+    width: 100%;
+    background: #000000;
+    padding: 20px;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  body.running #run-view {
+    display: flex;
+  }
+
+  .stage-box {
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: #000000;
+    color: #ffffff;
+    padding: 8px 18px;
+    font-size: 15px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    letter-spacing: 0.04em;
+  }
+
+  .console-log {
+    width: 100%;
+    max-width: 980px;
+    flex: 1;
+    background: #000000;
+    color: #d8dee9;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-break: break-word;
+    text-align: left;
+  }
 </style>
 </head>
 <body>
+<button class="gear-btn" id="gearBtn" type="button" aria-label="Settings">&#9881;</button>
+
+<div class="modal-backdrop" id="modelModal" role="dialog" aria-modal="true" aria-labelledby="modelModalTitle">
+  <div class="modal">
+    <h2 id="modelModalTitle">PS4 Console Profile</h2>
+    <label class="model-option"><input type="radio" name="psModel" value="Auto"> Auto (default)</label>
+    <label class="model-option"><input type="radio" name="psModel" value="PS4 Fat"> PS4 Fat</label>
+    <label class="model-option"><input type="radio" name="psModel" value="PS4 Slim"> PS4 Slim</label>
+    <label class="model-option"><input type="radio" name="psModel" value="PS4 Pro"> PS4 Pro</label>
+    <div class="modal-actions">
+      <button class="close-btn" id="closeModalBtn" type="button">Done</button>
+    </div>
+  </div>
+</div>
+
+<div id="home-view">
+  <div class="jb-square">
+    <button class="jb-btn" id="jbBtn" type="button">JAILBREAK</button>
+    <div class="model-tag" id="modelTag">Profile: Auto</div>
+  </div>
+
+  <div class="meta-box unknown" id="metaBox">
+    <div>PS Version: <span class="meta-val" id="metaFw">Detecting...</span></div>
+    <div>Exploit: <span class="meta-val" id="metaExploit">-</span></div>
+    <div>Payload: <span class="meta-val" id="metaPayload">GoldHEN</span></div>
+  </div>
+
+  <div id="msgs">Ready. Press JAILBREAK to start.</div>
+  <span id="revchip"></span>
+</div>
+
+<div id="run-view">
+  <div class="stage-box" id="stageBox">1/7: kernel chain</div>
+  <pre class="console-log" id="consoleLog"></pre>
+</div>
+
 <script>
 var uaFull = navigator.userAgent;
 var match = uaFull.match(/PlayStation 4[ /]([\d.]+)/i);
@@ -27,320 +303,354 @@ var isPS4 = match !== null;
 var fwVersion = isPS4 ? match[1] : "Unknown";
 var fwNum = parseFloat(fwVersion);
 
-function onScriptError() {
-    msgs.innerHTML = "Content not Found! - Clear Browser Data and Re-Install Cache ...";
-}
+var MANIFEST_REV = { "505": 10, "700": 10, "900": 10, "css": 10, "slopkit": 18 };
+var STAGES = [
+  "1/7: kernel chain",
+  "2/7: safe-exit gate",
+  "3/7: HEN loader",
+  "4/7: payload allowlist",
+  "5/7: map RWX + copy",
+  "6/7: byte read-back",
+  "7/7: Jailbreak Success"
+];
 
+var currentStageIdx = 0;
+var stageTimer = null;
 var hostStarted = false;
 var cacheWaiting = false;
 var autoReloading = false;
 
-/* Bump the matching manifest's revision line in the same edit as any cached
-   file. AppCache only refreshes when the manifest bytes change; the launcher
-   compares these baked revisions with the online manifest and, when they
-   differ (or when AppCache says updateready), reloads itself automatically
-   instead of waiting for the user to close and re-open the browser. */
-var MANIFEST_REV = { "505": 10, "700": 10, "900": 10, "css": 10, "slopkit": 18 };
+function getMsgsEl() {
+  return document.getElementById("msgs");
+}
+
+function appendLog(line) {
+  var logEl = document.getElementById("consoleLog");
+  if (!logEl) return;
+  logEl.textContent += (logEl.textContent ? "\n" : "") + line;
+}
+
+function setStage(index) {
+  if (typeof index !== "number" || isNaN(index)) return;
+  var clamped = Math.max(0, Math.min(STAGES.length - 1, index));
+  if (clamped < currentStageIdx) return; // Monotonic ratchet: never step down
+  currentStageIdx = clamped;
+  var box = document.getElementById("stageBox");
+  if (box) box.textContent = STAGES[currentStageIdx];
+  appendLog("[stage] " + STAGES[currentStageIdx]);
+}
+
+function startStageIllusion() {
+  currentStageIdx = 0;
+  setStage(0);
+  if (stageTimer) clearInterval(stageTimer);
+  stageTimer = setInterval(function () {
+    if (currentStageIdx >= STAGES.length - 1) {
+      clearInterval(stageTimer);
+      stageTimer = null;
+      return;
+    }
+    setStage(currentStageIdx + 1);
+  }, 1400);
+}
+
+function isSupportedFw(num) {
+  if (isNaN(num)) return false;
+  return num == 5.05 || num == 5.07 ||
+    (num >= 7.00 && num <= 8.52) || (num >= 9.00 && num <= 9.60) ||
+    (num >= 10.00 && num <= 11.02) || (num >= 11.50 && num <= 12.02) ||
+    (num >= 12.50 && num <= 13.00) || (num >= 13.02 && num <= 14.04 && num != 14.03);
+}
+
+function exploitNameForFw(num) {
+  if (!isPS4 || isNaN(num)) return "Unknown";
+  if (num == 5.05 || num == 5.07) return "505 WebKit/Kernel";
+  if (num >= 7.00 && num <= 8.52) return "PSFree / Lapse (7.xx-8.xx)";
+  if (num >= 9.00 && num <= 9.60) return "PSFree / Lapse (9.xx)";
+  if (num >= 10.00 && num <= 11.02) return "CSS / Kernel Chain";
+  if (num >= 11.50 && num <= 12.02) return "SlopKit Lapse";
+  if (num >= 12.50 && num <= 13.00) return "SlopKit Poops";
+  if (num >= 13.02 && num <= 14.04 && num != 14.03) return "SlopKit afunix";
+  return "Unsupported";
+}
 
 function manifestInfo(fw) {
-    if (fw == 5.05 || fw == 5.07) return { key: "505", name: "505.manifest", rev: MANIFEST_REV["505"] };
-    if (fw >= 7.00 && fw <= 8.52) return { key: "700", name: "700.manifest", rev: MANIFEST_REV["700"] };
-    if (fw >= 9.00 && fw <= 9.60) return { key: "900", name: "900.manifest", rev: MANIFEST_REV["900"] };
-    if (fw >= 10.00 && fw <= 11.02) return { key: "css", name: "css.manifest", rev: MANIFEST_REV["css"] };
-    if (fw >= 11.50 && fw <= 14.04 && fw != 14.03) return { key: "slopkit", name: "slopkit.manifest", rev: MANIFEST_REV["slopkit"] };
-    return null;
+  if (fw == 5.05 || fw == 5.07) return { key: "505", name: "505.manifest", rev: MANIFEST_REV["505"] };
+  if (fw >= 7.00 && fw <= 8.52) return { key: "700", name: "700.manifest", rev: MANIFEST_REV["700"] };
+  if (fw >= 9.00 && fw <= 9.60) return { key: "900", name: "900.manifest", rev: MANIFEST_REV["900"] };
+  if (fw >= 10.00 && fw <= 11.02) return { key: "css", name: "css.manifest", rev: MANIFEST_REV["css"] };
+  if (fw >= 11.50 && fw <= 14.04 && fw != 14.03) return { key: "slopkit", name: "slopkit.manifest", rev: MANIFEST_REV["slopkit"] };
+  return null;
 }
 
-/* Show the reason and reload this page from the (now updated) AppCache. */
+function updateMetaBox() {
+  var box = document.getElementById("metaBox");
+  var fwEl = document.getElementById("metaFw");
+  var expEl = document.getElementById("metaExploit");
+  var btn = document.getElementById("jbBtn");
+  fwEl.textContent = fwVersion;
+  expEl.textContent = exploitNameForFw(fwNum);
+
+  box.classList.remove("supported", "unsupported", "unknown");
+  if (!isPS4) {
+    box.classList.add("unknown");
+  } else if (isSupportedFw(fwNum)) {
+    box.classList.add("supported");
+  } else {
+    box.classList.add("unsupported");
+    btn.disabled = true;
+  }
+}
+
+function initModelPicker() {
+  var saved = "Auto";
+  try { saved = localStorage.getItem("goldhen-ps4-model") || "Auto"; } catch (e) { }
+  var radios = document.querySelectorAll('input[name="psModel"]');
+  var tag = document.getElementById("modelTag");
+  function applyModel(val) {
+    tag.textContent = "Profile: " + val;
+    try { localStorage.setItem("goldhen-ps4-model", val); } catch (e) { }
+  }
+  for (var i = 0; i < radios.length; i++) {
+    if (radios[i].value === saved) radios[i].checked = true;
+    radios[i].addEventListener("change", function () {
+      if (this.checked) applyModel(this.value);
+    });
+  }
+  applyModel(saved);
+
+  var modal = document.getElementById("modelModal");
+  document.getElementById("gearBtn").addEventListener("click", function () {
+    modal.classList.add("open");
+  });
+  document.getElementById("closeModalBtn").addEventListener("click", function () {
+    modal.classList.remove("open");
+  });
+  modal.addEventListener("click", function (e) {
+    if (e.target === modal) modal.classList.remove("open");
+  });
+}
+
+function onScriptError() {
+  if (stageTimer) { clearInterval(stageTimer); stageTimer = null; }
+  appendLog("[error] Content not Found! - Clear Browser Data and Re-Install Cache ...");
+  var msgs = getMsgsEl();
+  if (msgs) msgs.innerHTML = "Content not Found! - Clear Browser Data and Re-Install Cache ...";
+}
+
 function autoReload(msg) {
-    if (autoReloading) return;
-    autoReloading = true;
-    try { msgs.textContent = msg; } catch (eMsg) { }
-    setTimeout(function () {
-        try { window.location.reload(); }
-        catch (eReload) { try { window.location.href = location.href; } catch (eHref) { } }
-    }, 600);
+  if (autoReloading) return;
+  autoReloading = true;
+  var msgs = getMsgsEl();
+  if (msgs) msgs.textContent = msg;
+  setTimeout(function () {
+    try { window.location.reload(); }
+    catch (eReload) { try { window.location.href = location.href; } catch (eHref) { } }
+  }, 600);
 }
 
-/* Poll while the browser downloads a newer manifest; reload when it is ready. */
 function watchForUpdate(cache) {
-    if (typeof setInterval !== "function") return;
-    var ticks = 0;
-    var timer = setInterval(function () {
-        ticks++;
-        if (autoReloading) { clearInterval(timer); return; }
-        if (cache.status === 4) {
-            clearInterval(timer);
-            autoReload("Cache Updated. Loading New Version...");
-            return;
-        }
-        if (cache.status === 1 || cache.status === 2 || cache.status === 3) {
-            if (ticks < 30) return;
-        }
-        clearInterval(timer);
-        if (cache.status === 1) autoReload("Updating To The New Version...");
-    }, 1000);
+  if (typeof setInterval !== "function") return;
+  var ticks = 0;
+  var timer = setInterval(function () {
+    ticks++;
+    if (autoReloading) { clearInterval(timer); return; }
+    if (cache.status === 4) {
+      clearInterval(timer);
+      autoReload("Cache Updated. Loading New Version...");
+      return;
+    }
+    if (cache.status === 1 || cache.status === 2 || cache.status === 3) {
+      if (ticks < 30) return;
+    }
+    clearInterval(timer);
+    if (cache.status === 1) autoReload("Updating To The New Version...");
+  }, 1000);
 }
-function startHost() {
-if (hostStarted) return;
-if (!isPS4) {
-    msgs.innerHTML = "Open this host in the PS4 browser.<br>Supported firmware: 5.05, 5.07, 7.00-8.52, 9.00-9.60, 10.00-11.02, 11.50-12.02, 12.50-13.00, 13.02-13.52, 14.00, 14.02, 14.04. Payload: GoldHEN v2.4b19";
-} else {
-    var supported = fwNum == 5.05 || fwNum == 5.07 ||
-        (fwNum >= 7.00 && fwNum <= 8.52) || (fwNum >= 9.00 && fwNum <= 9.60) ||
-        (fwNum >= 10.00 && fwNum <= 11.02) || (fwNum >= 11.50 && fwNum <= 12.02) ||
-        (fwNum >= 12.50 && fwNum <= 13.00) || (fwNum >= 13.02 && fwNum <= 14.04 && fwNum != 14.03);
-    if (!supported) {
-        msgs.textContent = "Unsupported Firmware: " + fwVersion;
+
+function runExploitChain() {
+  document.body.classList.add("running");
+  startStageIllusion();
+  appendLog("[init] fw=" + fwVersion + " | chain=" + exploitNameForFw(fwNum));
+
+  var finishStart = function () {
+    if (fwNum == 5.05 || fwNum == 5.07) {
+      var script = document.createElement("script");
+      script.src = "505/exploit.js";
+      script.onerror = onScriptError;
+      document.head.appendChild(script);
+    } else if (fwNum >= 7.00 && fwNum <= 8.52) {
+      var script = document.createElement("script");
+      script.type = "module";
+      script.src = "700/alert.js";
+      script.onerror = onScriptError;
+      document.head.appendChild(script);
+    } else if (fwNum >= 9.00 && fwNum <= 9.60) {
+      var script = document.createElement("script");
+      script.type = "module";
+      script.src = "900/alert.js";
+      script.onerror = onScriptError;
+      document.head.appendChild(script);
+    } else if (fwNum >= 10.00 && fwNum <= 11.02) {
+      var script = document.createElement("script");
+      script.src = "css/main.js";
+      script.onerror = onScriptError;
+      script.onload = function () {
+        setTimeout(function () { doJb(); }, 500);
+      };
+      document.head.appendChild(script);
+    } else if (fwNum >= 11.50 && fwNum <= 12.02) {
+      var consoleDirty = null;
+      try { consoleDirty = sessionStorage.getItem("goldhen-console-dirty"); } catch (eStore) { }
+      if (consoleDirty) {
+        appendLog("[warn] Last attempt left console unsafe. Power PS4 off, then back on.");
         return;
-    }
-    var cache = window.applicationCache;
-    if (!cache || typeof cache.status !== "number") {
-        msgs.textContent = "Offline cache is unavailable. Open this host in the PS4 browser.";
+      }
+      var consoleLoaded = null;
+      try { consoleLoaded = sessionStorage.getItem("goldhen-loaded"); } catch (eStore2) { }
+      if (consoleLoaded) {
+        appendLog("[info] GoldHEN is already loaded.");
         return;
+      }
+      var script = document.createElement("script");
+      script.type = "module";
+      script.src = "slopkit/chain_lapse.js";
+      script.onerror = onScriptError;
+      document.head.appendChild(script);
+    } else if (fwNum >= 12.50 && fwNum <= 13.00) {
+      var script = document.createElement("script");
+      script.type = "module";
+      script.src = "slopkit/chain_poops.js";
+      script.onerror = onScriptError;
+      document.head.appendChild(script);
+    } else if (fwNum >= 13.02 && fwNum <= 14.04 && fwNum != 14.03) {
+      if (fwNum === 14.04) {
+        var dirty1404 = null;
+        try { dirty1404 = sessionStorage.getItem("goldhen-console-dirty"); } catch (eS14) { }
+        if (dirty1404) {
+          appendLog("[warn] Last 14.04 attempt left kernel patched. Power PS4 off, then back on.");
+          return;
+        }
+        var rawQ = location.search || location.hash.slice(1);
+        var pq = new URLSearchParams(rawQ);
+        var pl = pq.get("payload");
+        if (pl === "hen" || pl === "goldhen") window.selectedPayload = pl;
+        var q14 = new URLSearchParams(rawQ);
+        q14.delete("webhook");
+        q14.delete("webhook_ck");
+        if (!q14.has("h1")) q14.set("h1", "1");
+        if (!q14.has("repl")) q14.set("repl", "1");
+        if (!q14.has("verbose")) q14.set("verbose", "1");
+        if (!q14.has("slots")) q14.set("slots", "5000000");
+        if (!q14.has("primattempts")) q14.set("primattempts", "3");
+        var qs14 = q14.toString();
+        window.__gr1404Query = qs14;
+        try {
+          history.replaceState(null, "", location.pathname + (location.search ? "?" : "#") + qs14);
+        } catch (e14) { }
+        if (!location.search && location.hash !== "#" + qs14) {
+          try { location.hash = qs14; } catch (e15) { }
+        }
+      }
+      var script = document.createElement("script");
+      script.type = "module";
+      script.src = "slopkit/jb.js?v=22";
+      script.onerror = onScriptError;
+      document.head.appendChild(script);
     }
-    /* Listeners are attached even when the cache is already idle: a console
-       holding an older cache checks the manifest in the background after
-       navigation, and the updateready event reloads straight into the new
-       version. No manual close-and-reopen step. */
+  };
+
+  var minfo = manifestInfo(fwNum);
+  if (minfo && typeof fetch === "function") {
+    appendLog("[cache] Checking manifest revision: " + minfo.name);
+    var entryStarted = false;
+    var go = function () {
+      if (entryStarted) return;
+      entryStarted = true;
+      finishStart();
+    };
+    try {
+      fetch(minfo.name + "?cb=" + Date.now()).then(function (r) {
+        return r.ok ? r.text() : "";
+      }).then(function (t) {
+        var m = /revision (\d+)/.exec(t || "");
+        var onlineRev = m ? parseInt(m[1], 10) : null;
+        if (onlineRev !== null && onlineRev !== minfo.rev) {
+          var tries = 0;
+          try { tries = parseInt(sessionStorage.getItem("goldhen-autoreload") || "0", 10) || 0; } catch (eSt) { }
+          if (tries >= 2) { go(); return; }
+          try { sessionStorage.setItem("goldhen-autoreload", String(tries + 1)); } catch (eSt2) { }
+          appendLog("[cache] New version found. Updating cache...");
+          watchForUpdate(window.applicationCache);
+          return;
+        }
+        try { sessionStorage.removeItem("goldhen-autoreload"); } catch (eSt3) { }
+        go();
+      }).catch(function () { go(); });
+    } catch (eChk) { go(); }
+  } else {
+    finishStart();
+  }
+}
+
+function onJailbreakClick() {
+  if (hostStarted) return;
+  var msgs = getMsgsEl();
+  if (!isPS4) {
+    if (msgs) msgs.textContent = "Open this host in the PS4 browser to run the exploit.";
+    return;
+  }
+  if (!isSupportedFw(fwNum)) {
+    if (msgs) msgs.textContent = "Unsupported Firmware: " + fwVersion;
+    return;
+  }
+  var cache = window.applicationCache;
+  if (cache && typeof cache.status === "number") {
     if (!cacheWaiting) {
-        cacheWaiting = true;
-        cache.addEventListener("noupdate", function () { if (!hostStarted) startHost(); }, false);
-        cache.addEventListener("cached", function () {
-            autoReload("Cache Installed Successfully. Loading New Version...");
-        }, false);
-        cache.addEventListener("updateready", function () {
-            autoReload("Cache Updated. Loading New Version...");
-        }, false);
-        cache.addEventListener("error", function () {
-            // An offline update check may fail while a complete cache stays usable.
-            if (cache.status === 1) { if (!hostStarted) startHost(); }
-            else msgs.textContent = "Cache check failed. Close And Re-Open Your Browser.";
-        }, false);
-        cache.addEventListener("obsolete", function () {
-            msgs.textContent = "Offline cache is obsolete. Clear Browser Data and Re-Install Cache.";
-        }, false);
+      cacheWaiting = true;
+      cache.addEventListener("cached", function () {
+        autoReload("Cache Installed Successfully. Loading New Version...");
+      }, false);
+      cache.addEventListener("updateready", function () {
+        autoReload("Cache Updated. Loading New Version...");
+      }, false);
     }
-    if (cache.status === 2 || cache.status === 3) {
-        msgs.textContent = "Checking or updating offline cache... Please Wait";
-        return;
+    if (cache.status === 0) {
+      if (fwNum == 5.05 || fwNum == 5.07) window.location.replace("cache505.html");
+      else if (fwNum >= 7.00 && fwNum <= 8.52) window.location.replace("cache700.html");
+      else if (fwNum >= 9.00 && fwNum <= 9.60) window.location.replace("cache900.html");
+      else if (fwNum >= 10.00 && fwNum <= 11.02) window.location.replace("cachecss.html");
+      else if (fwNum >= 11.50 && fwNum <= 14.04 && fwNum != 14.03) window.location.replace("cacheslopkit.html");
+      return;
     }
     if (cache.status === 4) {
-        autoReload("Cache Updated. Loading New Version...");
-        return;
+      autoReload("Cache Updated. Loading New Version...");
+      return;
     }
-    if (cache.status !== 0 && cache.status !== 1) {
-        msgs.textContent = "Offline cache is unavailable or obsolete. Clear Browser Data and Re-Install Cache.";
-        return;
-    }
-    hostStarted = true;
-    if (window.applicationCache.status == '0') {
-        if (fwNum == 5.05 || fwNum == 5.07) {
-            window.location.replace("cache505.html");
-        } else if (fwNum >= 7.00 && fwNum <= 8.52) {
-            window.location.replace("cache700.html");
-        } else if (fwNum >= 9.00 && fwNum <= 9.60) {
-            window.location.replace("cache900.html");
-        } else if (fwNum >= 10.00 && fwNum <= 11.02) {
-            window.location.replace("cachecss.html");
-        } else if (fwNum >= 11.50 && fwNum <= 14.04 && fwNum != 14.03) {
-            window.location.replace("cacheslopkit.html");
-        } else {
-            document.addEventListener("DOMContentLoaded", () => {
-                msgs.innerHTML = 'Unsupported Firmware: <span style="color: red;">' + fwVersion + '</span>';
-            });
-        }
-    } else {
-        var finishStart = function () {
-        if (fwNum == 5.05 || fwNum == 5.07) {
-            var script = document.createElement('script');
-            script.src = "505/exploit.js";
-            script.onerror = onScriptError;
-            document.head.appendChild(script);
-        }
-        else if (fwNum >= 7.00 && fwNum <= 8.52) {
-            var script = document.createElement('script');
-            script.type = 'module';
-            script.src = "700/alert.js";
-            script.onerror = onScriptError;
-            document.head.appendChild(script);
-        }
-        else if (fwNum >= 9.00 && fwNum <= 9.60) {
-            var script = document.createElement('script');
-            script.type = 'module';
-            script.src = "900/alert.js";
-            script.onerror = onScriptError;
-            document.head.appendChild(script);
-        }
-        else if (fwNum >= 10.00 && fwNum <= 11.02) {
-            var script = document.createElement('script');
-            script.src = "css/main.js";
-            script.onerror = onScriptError;
-            script.onload = function () {
-                setTimeout(function () {
-                    doJb();
-                }, 500);
-            };
-            document.head.appendChild(script);
-        }
-        else if (fwNum >= 11.50 && fwNum <= 12.02) {
-            var consoleDirty = null;
-            try { consoleDirty = sessionStorage.getItem("goldhen-console-dirty"); } catch (eStore) { }
-            if (consoleDirty) {
-                msgs.innerHTML = "The last attempt left the console in an unsafe state. "
-                    + "<span style=\"color: red;\">Power the PS4 off, then back on</span>, "
-                    + "and re-open the browser.";
-                return;
-            }
-            var consoleLoaded = null;
-            try { consoleLoaded = sessionStorage.getItem("goldhen-loaded"); } catch (eStore2) { }
-            if (consoleLoaded) {
-                msgs.innerHTML = "GoldHEN is already loaded. Close the browser and use the console - "
-                    + "power the PS4 off and on to load it again.";
-                return;
-            }
-            var script = document.createElement('script');
-            script.type = 'module';
-            script.src = "slopkit/chain_lapse.js";
-            script.onerror = onScriptError;
-            document.head.appendChild(script);
-        }
-        else if (fwNum >= 12.50 && fwNum <= 13.00) {
-            var script = document.createElement('script');
-            script.type = 'module';
-            script.src = "slopkit/chain_poops.js";
-            script.onerror = onScriptError;
-            document.head.appendChild(script);
-        }
-        else if (fwNum >= 13.02 && fwNum <= 14.04 && fwNum != 14.03) {
-            /* FW 14.04 uses the afunix chain cloned from the mansoor0x p1 host.
-               Its core.js reads `slots` when the module is imported and the chain
-               expects h1=1, repl=1, verbose=1, slots=5000000, primattempts=3
-               (saudid0s/1404hen). Inject them before the module loads, staying in
-               the hash when there is no search string so AppCache still matches. */
-            if (fwNum === 14.04) {
-                /* A failed 14.04 attempt after the kernel stage ran leaves the
-                   kernel patched. Re-running on top of it is what used to
-                   risk a bad write, so ask for a power cycle first. */
-                var dirty1404 = null;
-                try { dirty1404 = sessionStorage.getItem("goldhen-console-dirty"); } catch (eS14) { }
-                if (dirty1404) {
-                    msgs.innerHTML = "The last 14.04 attempt left the kernel patched. "
-                        + "<span style=\"color: red;\">Power the PS4 off, then back on</span>, "
-                        + "and re-open the browser.";
-                    return;
-                }
-                var rawQ = location.search || location.hash.slice(1);
-                var pq = new URLSearchParams(rawQ);
-                var pl = pq.get("payload");
-                if (pl === "hen" || pl === "goldhen") window.selectedPayload = pl;
-                var q14 = new URLSearchParams(rawQ);
-                q14.delete("webhook");
-                q14.delete("webhook_ck");
-                if (!q14.has("h1")) q14.set("h1", "1");
-                if (!q14.has("repl")) q14.set("repl", "1");
-                if (!q14.has("verbose")) q14.set("verbose", "1");
-                if (!q14.has("slots")) q14.set("slots", "5000000");
-                if (!q14.has("primattempts")) q14.set("primattempts", "3");
-                var qs14 = q14.toString();
-                window.__gr1404Query = qs14;
-                try {
-                    history.replaceState(null, "", location.pathname + (location.search ? "?" : "#") + qs14);
-                } catch (e14) { window.__gr1404ReplaceErr = String((e14 && e14.message) || e14); }
-                if (!location.search && location.hash !== "#" + qs14) {
-                    try { location.hash = qs14; } catch (e15) {}
-                }
-            }
-            var script = document.createElement('script');
-            script.type = 'module';
-            script.src = "slopkit/jb.js?v=22";
-            script.onerror = onScriptError;
-            document.head.appendChild(script);
-        }
-        };
-        var minfo = manifestInfo(fwNum);
-        if (minfo && typeof fetch === "function") {
-            /* Online manifest revision vs the revision baked into this page.
-               If they differ, this page came from an older AppCache: do not
-               run the old chain, let the update finish and reload into it. */
-            msgs.textContent = "Checking for updates... Please Wait";
-            var entryStarted = false;
-            var go = function () {
-                if (entryStarted) return;
-                entryStarted = true;
-                finishStart();
-            };
-            try {
-                fetch(minfo.name + "?cb=" + Date.now()).then(function (r) {
-                    return r.ok ? r.text() : "";
-                }).then(function (t) {
-                    var m = /revision (\d+)/.exec(t || "");
-                    var onlineRev = m ? parseInt(m[1], 10) : null;
-                    if (onlineRev !== null && onlineRev !== minfo.rev) {
-                        var tries = 0;
-                        try { tries = parseInt(sessionStorage.getItem("goldhen-autoreload") || "0", 10) || 0; } catch (eSt) { }
-                        if (tries >= 2) { go(); return; }
-                        try { sessionStorage.setItem("goldhen-autoreload", String(tries + 1)); } catch (eSt2) { }
-                        msgs.textContent = "New version found. Updating cache... Please Wait";
-                        watchForUpdate(cache);
-                        return;
-                    }
-                    try { sessionStorage.removeItem("goldhen-autoreload"); } catch (eSt3) { }
-                    go();
-                }).catch(function () { go(); });
-            } catch (eChk) { go(); }
-        } else {
-            finishStart();
-        }
-    }
+  }
+  hostStarted = true;
+  runExploitChain();
 }
-}
-// The status element must exist before any console script can run or report an error.
-if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", startHost, false);
-} else {
-    startHost();
-}
-</script>
-<div class="card">
-<div class="brand">PlayStation 4 - Local Host</div>
-<h1 class="title">GoldHEN v2.4b19</h1>
-<p class="sub">Host by patnawa</p>
-<p class="fw">Supported firmware: 5.05, 5.07, 7.00-8.52, 9.00-9.60, 10.00-11.02, 11.50-12.02, 12.50-13.00, 13.02-13.52, 14.00, 14.02, 14.04 &middot; GoldHEN v2.4b19</p>
-<div><span class="chip">Host build 1.0.8</span><span class="chip" id="revchip" style="display:none;">Site revision</span></div>
-<h1 id="msgs">Loading GoldHEN v2.4b19... Please Wait</h1>
-<hr class="rule">
-<p class="credits">Special thanks to <a href="https://twitter.com/_AlAzif">@_AlAzif</a>, ChendoChap, <a href="https://x.com/Kameleonre_">@Kameleonre_</a>, SiSTR0 and Abc.<br>Original host by <a href="https://gamerhack.github.io/g2all/">GamerHack</a> - hosted by patnawa.</p>
-</div>
 
-<script>
-(function () {
-    var manifestName = (function () {
-        var name = null;
-        try {
-            if (typeof fwNum === "number" && typeof isPS4 !== "undefined" && isPS4) {
-                var info = manifestInfo(fwNum);
-                name = info ? info.name : null;
-            }
-        } catch (eFw) { }
-        return name;
-    })();
-    if (!manifestName) return;
-    try {
-        fetch(manifestName + "?cb=" + Date.now()).then(function (r) {
-            if (!r.ok) throw new Error("http " + r.status);
-            return r.text();
-        }).then(function (text) {
-            var m = text.match(/revision (\d+)/);
-            if (!m) return;
-            var chip = document.getElementById("revchip");
-            if (chip) {
-                chip.style.display = "inline-block";
-                chip.textContent = "Site revision " + m[1] + " (online)";
-            }
-        }).catch(function () { });
-    } catch (eRev) { }
-})();
+document.addEventListener("DOMContentLoaded", function () {
+  initModelPicker();
+  updateMetaBox();
+  document.getElementById("jbBtn").addEventListener("click", onJailbreakClick);
+
+  var manifestName = (isPS4 && !isNaN(fwNum) && manifestInfo(fwNum)) ? manifestInfo(fwNum).name : null;
+  if (manifestName && typeof fetch === "function") {
+    fetch(manifestName + "?cb=" + Date.now()).then(function (r) {
+      return r.ok ? r.text() : "";
+    }).then(function (text) {
+      var m = text.match(/revision (\d+)/);
+      var chip = document.getElementById("revchip");
+      if (m && chip) {
+        chip.style.display = "inline-block";
+        chip.textContent = "Site revision " + m[1] + " (online)";
+      }
+    }).catch(function () { });
+  }
+});
 </script>
 </body>
 </html>
