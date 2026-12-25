@@ -73,8 +73,8 @@
     },
     {
       "path": "g2all/index.html",
-      "bytes": 21016,
-      "sha256": "90012a0d5cf6567cf5e0b57c1babca47439afa97579c1bc132e870563fb6bc60"
+      "bytes": 20980,
+      "sha256": "d3b4fdc823f4d68b5bcd7b7e07b1f153ea48638305cd28324fd5d9fbcd92eb24"
     },
     {
       "path": "g2all/slopkit.manifest",
