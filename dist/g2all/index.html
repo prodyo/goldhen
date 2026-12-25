@@ -405,7 +405,7 @@ function updateMetaBox() {
 function initModelPicker() {
   var saved = "Auto";
   try { saved = localStorage.getItem("goldhen-ps4-model") || "Auto"; } catch (e) { }
-  var radios = document.querySelectorAll('input[name="psModel"]');
+  var radios = (typeof document.querySelectorAll==="function"?document.querySelectorAll('input[name="psModel"]'):[]);
   var tag = document.getElementById("modelTag");
   function applyModel(val) {
     tag.textContent = "Profile: " + val;
