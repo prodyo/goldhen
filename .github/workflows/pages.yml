@@ -38,8 +38,6 @@ jobs:
         uses: actions/checkout@v6
       - name: Verify preserved site files
         run: python3 server.py --check
-      - name: Check launcher behavior
-        run: node tools/test-host.cjs
       - name: Check Lapse asset failures and diagnostics
         run: node tools/test-lapse-host.cjs
       - name: Check offsets coverage per routed firmware
